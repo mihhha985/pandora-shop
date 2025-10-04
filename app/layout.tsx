@@ -1,20 +1,22 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { Playfair_Display, Inter } from "next/font/google"
-import { Analytics } from "@vercel/analytics/next"
-import "./globals.css"
+import { Playfair_Display, Days_One } from "next/font/google"
 import { Suspense } from "react"
 import { CartProvider } from "@/contexts/cart-context"
+import { Toaster } from "@/components/ui/sonner"
+import "./globals.css"
 
 const playfair = Playfair_Display({
-  subsets: ["latin"],
+  subsets: ["cyrillic"],
   variable: "--font-playfair",
+	weight: ["400", "700", "900"],
   display: "swap",
 })
 
-const inter = Inter({
+const yeseva = Days_One({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-yeseva",
+	weight: "400",
   display: "swap",
 })
 
@@ -30,12 +32,12 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${playfair.variable} ${inter.variable}`}>
+    <html lang="en" className={`${playfair.variable} ${yeseva.variable}`}>
       <body className="font-sans antialiased">
         <CartProvider>
           <Suspense>
             {children}
-            <Analytics />
+						<Toaster />
           </Suspense>
         </CartProvider>
       </body>

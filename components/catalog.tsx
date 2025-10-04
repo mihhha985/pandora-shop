@@ -2,14 +2,16 @@
 
 import { useState } from "react"
 import Link from "next/link"
+import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
+import { AspectRatio } from "@/components/ui/aspect-ratio"
 import { ShoppingBag, Heart, Check, ArrowRight } from "lucide-react"
 import { useCart } from "@/contexts/cart-context"
-import { products } from "@/lib/products"
+import type { Product } from "@/generated/prisma"
 
-export function Catalog() {
+export function Catalog({products}: {products: Product[]}) {
   const { addToCart } = useCart()
   const [favorites, setFavorites] = useState<number[]>([])
   const [addingToCart, setAddingToCart] = useState<number | null>(null)
@@ -49,26 +51,31 @@ export function Catalog() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
           {products.map((product) => (
             <Card
               key={product.id}
-              className="group overflow-hidden border-border hover:border-primary/50 transition-all duration-300 hover:shadow-xl hover:shadow-primary/10"
+              className="group overflow-hidden border-border hover:border-primary/50 transition-all duration-300 hover:shadow-xl 
+							hover:shadow-primary/10 p-0 gap-0"
             >
               <div className="relative overflow-hidden">
                 <Link
-                  href={`/catalog/${product.id}`}
+                  href={`/catalog/${product.alias}`}
                   aria-label={`View details for ${product.name}`}
                   className="block"
                 >
-                  <img
-                    src={product.image || "/placeholder.svg"}
-                    alt={product.name}
-                    className="w-full h-80 object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
+									<AspectRatio ratio={5 / 7} className="w-full">
+										<Image
+											src={`/models/${product.alias}/ava.jpg`}
+											alt={product.name}
+											className="w-ful h-full object-cover group-hover:scale-105 transition-transform duration-500"
+											sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
+											fill
+										/>
+									</AspectRatio>
                 </Link>
-                {product.isNew && (
-                  <Badge className="absolute top-4 left-4 bg-primary text-primary-foreground">New</Badge>
+                {product.inStock && (
+                  <Badge className="absolute top-4 left-4 bg-primary text-primary-foreground">В наличии</Badge>
                 )}
                 <Button
                   variant="ghost"
@@ -82,15 +89,17 @@ export function Catalog() {
                 </Button>
               </div>
 
-              <CardContent className="p-6">
-                <div className="mb-6">
-                  <Badge variant="secondary" className="mb-2">
-                    {product.category}
-                  </Badge>
-                  <h3 className="text-xl font-serif font-semibold mb-2 group-hover:text-primary transition-colors duration-300">
-                    {product.name}
-                  </h3>
-                  <p className="text-2xl font-bold luxury-text">${product.price.toLocaleString()}</p>
+              <CardContent className="p-5">
+                <div className="mb-2">
+                  <div className="flex items-center justify-between">
+										<h3 className="text-xl font-serif font-semibold mb-2 group-hover:text-primary transition-colors duration-300">
+                    	{product.name}
+                  	</h3>
+										<Badge variant="secondary">
+                    	секс куклы
+                  	</Badge>
+									</div>
+                  <p className="text-xl font-bold luxury-text">Price: ${product.price.toLocaleString()}</p>
                 </div>
 
                 <div className="flex flex-col gap-3">

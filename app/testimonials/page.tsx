@@ -1,22 +1,25 @@
-"use client"
 import { Header } from "@/components/header"
 import { Testimonials } from "@/components/testimonials"
 import { Contact } from "@/components/contact"
 import { Footer } from "@/components/footer"
 import { CartSidebar } from "@/components/cart-sidebar"
-import { useCart } from "@/contexts/cart-context"
+import { prisma } from "@/prisma/client"
 
-
-export default function TestimonialsPage() {
-  const { isCartOpen, closeCart } = useCart()
+export default async function Page() {
+	const testimonials = await prisma.voice.findMany({
+		select: { title: true, content: true },
+		where: { published: true },
+		orderBy: { id: 'desc' },
+		take: 9,
+	});
 
   return (
     <main className="min-h-screen">
       <Header />
-      <Testimonials />
+      <Testimonials testimonials={testimonials} />
       <Contact />
       <Footer />
-      <CartSidebar isOpen={isCartOpen} onClose={closeCart} />
+      <CartSidebar />
     </main>
   )
 }

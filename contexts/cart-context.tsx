@@ -1,7 +1,7 @@
 "use client"
 
 import { createContext, useContext, useState, type ReactNode } from "react"
-import type { Product } from "@/lib/products"
+import type { Product } from "@/generated/prisma"
 
 interface CartItem extends Product {
   quantity: number

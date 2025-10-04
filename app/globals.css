@@ -41,8 +41,8 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-yeseva: var(--font-yeseva);
+  --font-playfair: var(--font-playfair);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -83,12 +83,13 @@
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
-  }
-  body {
-    @apply bg-background text-foreground font-sans;
+    @apply border-border;
   }
 }
+
+ body {
+    @apply bg-background text-foreground font-playfair;
+  }
 
 /* Custom luxury animations */
 @keyframes shimmer {
@@ -118,6 +119,7 @@
 }
 
 .luxury-text {
+	font-family: var(--font-yeseva);
   background: linear-gradient(135deg, #4f370a, #7f580e, #4f370a);
   background-size: 200% 200%;
   -webkit-background-clip: text;

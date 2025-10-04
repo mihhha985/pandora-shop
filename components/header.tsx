@@ -1,6 +1,6 @@
 "use client"
-import Image from "next/image"
 import { useState } from "react"
+import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { ShoppingBag, Menu, X, Gem } from "lucide-react"
 import { useCart } from "@/contexts/cart-context"
@@ -24,23 +24,23 @@ export function Header() {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <div className="flex items-center gap-x-1 flex-shrink-0">
-            <Gem className="relative bottom-[1px] h-6 w-6" color="#4f370a" />
-            <h1 className="text-2xl font-serif luxury-text font-bold tracking-wider">Pandora Doll</h1>
+            <Gem className="relative bottom-[1px] h-5 sm:h-6 w-5 sm:w-6" color="#4f370a" />
+            <h1 className="text-xl sm:text-2xl font-serif luxury-text font-bold tracking-wider">Pandora Doll</h1>
           </div>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex space-x-8">
+          <nav className="hidden lg:flex space-x-8">
             {navItems.map((item) => (
-              <a
+              <Link
                 key={item.name}
                 href={item.href}
-                className={`text-foreground hover:text-primary transition-all duration-300 relative group font-medium outline-none ${
+                className={`text-foreground tracking-wider font-semibold hover:text-primary transition-all duration-300 relative group outline-none ${
                   pathname === item.href ? "text-primary" : ""
                 }`}
               >
                 {item.name}
                 <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
-              </a>
+              </Link>
             ))}
           </nav>
 
@@ -56,7 +56,7 @@ export function Header() {
             </Button>
 
             {/* Mobile menu button */}
-            <Button variant="ghost" size="icon" className="md:hidden" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+            <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setIsMenuOpen(!isMenuOpen)}>
               {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </Button>
           </div>
